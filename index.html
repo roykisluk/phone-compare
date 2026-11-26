@@ -16,6 +16,7 @@
  .na{color:#aaa}
 </style></head><body>
 <h1>Phones — KSP prices (₪), specs from GSMArena / Notebookcheck</h1>
+<p>Rows 14–17 were added from KSP's site (12 GB RAM, under ₪2,500); KSP showed no Eilat price for them.</p>
 <p>Tap a header to sort (tap again to reverse). Type in a box to filter: text = "contains", or a number rule like <b>&lt;2000</b>, <b>&gt;=6500</b>. "—" = not tested / not found.</p>
 <div class="wrap"><table id="t"><thead></thead><tbody></tbody></table></div>
 <script>
@@ -38,6 +39,10 @@ const rows=[
  [11,'Oppo Reno 16',256,2679,2270,'Snapdragon 7 Gen 4',4006,6700,16.75,80,6.32,120,3.5,'IP68/IP69K',188,null,'"5 years of OS updates" (count not stated)'],
  [12,'Samsung Galaxy Z Flip7',256,2699,2287,'Exynos 2500',7433,4300,11.87,25,6.9,120,null,'IP48',188,7,'Foldable'],
  [13,'Google Pixel 11',256,2795,2369,'Tensor G6',7429,4985,15.67,30,6.3,120,5,'IP68',197,7,''],
+ [14,'Oppo Reno 13F',512,1879,null,'Snapdragon 6 Gen 1',2900,5800,null,45,6.67,120,null,'IP68/IP69',192,null,'Speed = chip average; ships Android 15; update policy unclear'],
+ [15,'Xiaomi Poco X8 Pro Max',256,2099,null,'Dimensity 9500s',8539,8500,25.37,100,6.83,120,null,'IP68/IP69K',218,4,'Longest battery test of all; 8500 or 9000 mAh by region; 6 yrs security'],
+ [16,'Oppo Reno 13',512,2379,null,'Dimensity 8350',4208,5600,16.83,80,6.59,120,null,'IP68/IP69',181,3,'Ships Android 15; 4 yrs security'],
+ [17,'Oppo Reno 15',512,2389,null,'Snapdragon 7 Gen 4',4000,6500,16.38,80,6.59,120,3.5,'IP68/IP69',197,null,'Speed = same-chip estimate (GSMArena lists 1,188, likely single-core); "5 yrs of OS updates", count not stated'],
 ];
 const fmt=(v,i)=>v==null?'<span class="na">—</span>':(i===8?`${Math.floor(v)}:${String(Math.round(v%1*60)).padStart(2,'0')}`:v);
 const thead=document.querySelector('#t thead'),tbody=document.querySelector('#t tbody');
