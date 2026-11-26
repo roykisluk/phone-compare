@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone comparison — KSP prices, Nov 2026</title>
+<style>
+ body{font:14px system-ui,sans-serif;margin:12px;color:#222}
+ h1{font-size:18px;margin:0 0 4px} p{margin:4px 0 10px;color:#555;font-size:12px}
+ .wrap{overflow-x:auto}
+ table{border-collapse:collapse;white-space:nowrap}
+ th,td{border:1px solid #ddd;padding:5px 7px;text-align:left}
+ th{background:#f3f3f3;cursor:pointer;user-select:none;position:sticky;top:0}
+ th input{display:block;width:70px;margin-top:4px;font-size:12px}
+ td:nth-child(2),th:nth-child(2){position:sticky;left:0;background:#fff;font-weight:600}
+ th:nth-child(2){background:#f3f3f3;z-index:1}
+ tr:nth-child(even) td{background:#fafafa}
+ .na{color:#aaa}
+</style></head><body>
+<h1>Phones — KSP prices (₪), specs from GSMArena / Notebookcheck</h1>
+<p>Tap a header to sort (tap again to reverse). Type in a box to filter: text = "contains", or a number rule like <b>&lt;2000</b>, <b>&gt;=6500</b>. "—" = not tested / not found.</p>
+<div class="wrap"><table id="t"><thead></thead><tbody></tbody></table></div>
+<script>
+const cols=[
+ ['#','n'],['Phone','s'],['Storage GB','n'],['KSP ₪','n'],['Eilat ₪','n'],['Chip','s'],['Geekbench 6 multi','n'],
+ ['Battery mAh','n'],['Battery test h (GSMArena)','n'],['Charging W','n'],['Screen in','n'],['Hz','n'],
+ ['Zoom ×','n'],['Water rating','s'],['Weight g','n'],['Android upgrades','n'],['Notes','s']];
+// null = not tested / not found
+const rows=[
+ [1,'Google Pixel 7 Pro',128,1249,1059,'Tensor G2',null,5000,null,23,6.7,120,5,'IP68',212,null,'2022 phone; support ends Oct 2027; 1-yr warranty (Cell Now)'],
+ [2,'Xiaomi Poco X8 Pro',512,1599,1355,'Dimensity 8500 Ultra',6479,6500,16.87,100,6.59,120,null,'IP68/IP69K',202,4,'Official-import (Mylton) listing: ₪1,879 / Eilat ₪1,592'],
+ [3,'Oppo Reno 14F',512,1839,1559,'Snapdragon 6 Gen 1',2900,6000,null,45,6.57,120,null,'IP68/IP69',180,null,'Speed = chip average; update policy unclear'],
+ [4,'Xiaomi 17T',256,1950,null,'Dimensity 8500 Ultra',6607,6500,17.27,67,6.59,120,5,'IP68',200,5,'Last unit in stock; 6 yrs security'],
+ [5,'OnePlus Nord 6',512,1979,1677,'Snapdragon 8s Gen 4',6260,7500,null,80,6.78,165,null,'IP68/IP69K',210,4,'Speed from Notebookcheck; NBC Wi-Fi test 23.1 h; India version 9000 mAh'],
+ [6,'Oppo Reno 15F',512,1979,1677,'Snapdragon 6 Gen 1',2900,7000,null,80,6.57,120,null,'IP68/IP69',195,null,'Speed = chip average; update policy unclear'],
+ [7,'Samsung Galaxy S25 Edge',256,1999,1694,'Snapdragon 8 Elite',9391,3900,12.1,25,6.7,120,null,'IP68',163,7,'Thinnest; 200 MP main'],
+ [8,'Nothing Phone (4a) Pro',256,2179,1847,'Snapdragon 7 Gen 4',4170,5080,15.27,50,6.83,144,3.5,'IP65',210,3,''],
+ [9,'Samsung Galaxy S25',256,2299,1948,'Snapdragon 8 Elite',10050,4000,13.15,25,6.2,120,3,'IP68',162,7,'Smallest/lightest'],
+ [10,'Xiaomi 17T Pro',512,2579,2186,'Dimensity 9500',9766,7000,21.68,100,6.83,144,5,'IP68',219,5,'Best battery test; 6 yrs security'],
+ [11,'Oppo Reno 16',256,2679,2270,'Snapdragon 7 Gen 4',4006,6700,16.75,80,6.32,120,3.5,'IP68/IP69K',188,null,'"5 years of OS updates" (count not stated)'],
+ [12,'Samsung Galaxy Z Flip7',256,2699,2287,'Exynos 2500',7433,4300,11.87,25,6.9,120,null,'IP48',188,7,'Foldable'],
+ [13,'Google Pixel 11',256,2795,2369,'Tensor G6',7429,4985,15.67,30,6.3,120,5,'IP68',197,7,''],
+];
+const fmt=(v,i)=>v==null?'<span class="na">—</span>':(i===8?`${Math.floor(v)}:${String(Math.round(v%1*60)).padStart(2,'0')}`:v);
+const thead=document.querySelector('#t thead'),tbody=document.querySelector('#t tbody');
+thead.innerHTML='<tr>'+cols.map((c,i)=>`<th data-i="${i}">${c[0]}<input data-i="${i}" placeholder="filter"></th>`).join('')+'</tr>';
+let sortI=3,dir=1;
+function test(v,f,num){
+  if(!f) return true;
+  const m=num&&f.match(/^(<=|>=|<|>|=)\s*([\d.]+)$/);
+  if(m){ if(v==null) return false; const x=+m[2]; return {'<':v<x,'>':v>x,'<=':v<=x,'>=':v>=x,'=':v==x}[m[1]]; }
+  return String(v??'').toLowerCase().includes(f.toLowerCase());
+}
+function render(){
+  const fs=[...thead.querySelectorAll('input')].map(x=>x.value.trim());
+  const r=rows.filter(row=>row.every((v,i)=>test(v,fs[i],cols[i][1]==='n')))
+   .sort((a,b)=>{const x=a[sortI],y=b[sortI]; if(x==null) return 1; if(y==null) return -1; return (x>y?1:x<y?-1:0)*dir;});
+  tbody.innerHTML=r.map(row=>'<tr>'+row.map((v,i)=>`<td>${fmt(v,i)}</td>`).join('')+'</tr>').join('');
+}
+thead.addEventListener('click',e=>{ if(e.target.tagName!=='TH') return; const i=+e.target.dataset.i; dir=i===sortI?-dir:1; sortI=i; render(); });
+thead.addEventListener('input',render);
+render();
+</script></body></html>
